@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTR Worksheet - Types of Reading</title>
+    <style>
+        :root {
+            --primary: #22d3ee;
+            --secondary: #f472b6;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .worksheet-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--border);
+            color: var(--text);
+            font-size: 1.1rem;
+            padding: 5px 0;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: rgba(15, 23, 42, 0.4);
+            color: var(--primary);
+        }
+
+        .match-input {
+            width: 50px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            border-radius: 4px;
+            padding: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .passage-box {
+            background: rgba(15, 23, 42, 0.5);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .question-block {
+            margin-bottom: 20px;
+        }
+
+        .radio-group {
+            margin: 10px 0;
+        }
+
+        .radio-option {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 12px;
+            box-sizing: border-box;
+            resize: vertical;
+            font-family: inherit;
+            margin-top: 8px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--secondary);
+        }
+
+        .no-print-zone {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Inline Exercise Verification Buttons */
+        .btn-exercise-check {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-exercise-check:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        /* Specific Feedback Containers for each section */
+        .inline-feedback {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            border-left: 4px solid var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .correct { color: var(--success); font-weight: bold; }
+        .incorrect { color: var(--error); font-weight: bold; }
+        .key-reveal { color: var(--primary); font-style: italic; }
+
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+                padding: 0;
+            }
+            .worksheet-container {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                background: #fff;
+            }
+            .no-print-zone, .btn-exercise-check, .inline-feedback {
+                display: none !important;
+            }
+            h1, h3, th {
+                color: #000 !important;
+            }
+            h2 {
+                color: #555 !important;
+            }
+            input[type="text"], textarea, .match-input {
+                border-bottom: 1px solid #000 !important;
+                color: #000 !important;
+                background: transparent !important;
+            }
+            .passage-box {
+                background: #f5f5f5;
+                border-left: 4px solid #000;
+                color: #000;
+            }
+            th, td {
+                border: 1px solid #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print-zone">
+        <span style="color: var(--text-muted);">💡 Work through the sections! Each exercise has its own feedback button at the end.</span>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="worksheet-container">
+        <h1>UTR English Teaching Academy</h1>
+        <h2>The "No Cap" Reading Toolkit Worksheet</h2>
+
+        <div class="meta-grid">
+            <div>
+                <label>Name</label>
+                <input type="text" id="student-name" placeholder="Your name here...">
+            </div>
+            <div>
+                <label>Group</label>
+                <input type="text" placeholder="e.g., 4A">
+            </div>
+            <div>
+                <label>Vibe Level</label>
+                <input type="text" value="100% Aura" readonly style="color: var(--secondary); border: none;">
+            </div>
+        </div>
+
+        <h3>🧠 PART 1: THE READING TOOLKIT VIBE CHECK</h3>
+        <p>Match the reading strategies from your presentation toolkit with their Gen Z equivalents by typing the corresponding number (1-4) in the empty column.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Reading Type</th>
+                    <th style="width: 10%; text-align: center;">Match</th>
+                    <th style="width: 65%;">The Gen Z Translation & Mission</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>A. Skimming</strong></td>
+                    <td style="text-align: center;"><input type="text" class="match-input" id="match-A" maxlength="1"></td>
+                    <td><strong>1. The "Lock In" 🔒</strong><br>Studying short texts carefully in class to analyze new grammar and vocabulary so you don't lose your teaching Aura.</td>
+                </tr>
+                <tr>
+                    <td><strong>B. Scanning</strong></td>
+                    <td style="text-align: center;"><input type="text" class="match-input" id="match-B" maxlength="1"></td>
+                    <td><strong>2. The "Vibe Check" ⚡</strong><br>Reading very fast just to get the <em>Gist</em> (the big idea/overall mood) by skipping small details.</td>
+                </tr>
+                <tr>
+                    <td><strong>C. Intensive Reading</strong></td>
+                    <td style="text-align: center;"><input type="text" class="match-input" id="match-C" maxlength="1"></td>
+                    <td><strong>3. The "Main Character Energy" 👑</strong><br>Reading long, easy texts outside of class for pure enjoyment, joy, and fluency. Zero stress.</td>
+                </tr>
+                <tr>
+                    <td><strong>D. Extensive Reading</strong></td>
+                    <td style="text-align: center;"><input type="text" class="match-input" id="match-D" maxlength="1"></td>
+                    <td><strong>4. Finding the "Receipts" 🧾</strong><br>Selective reading to find <em>one specific detail</em> like digits, dates, names, or numbers while ignoring the rest.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="btn btn-exercise-check" onclick="checkPart1()">Verify Part 1 Answers 🧐</button>
+        <div class="inline-feedback" id="feedback-part1"></div>
+
+
+        <h3>📖 PART 2: THE FUN PASSAGE</h3>
+        <p>Read the following tragic-comic TikTok transcript script about a chaotic day in Aguascalientes.</p>
+        
+        <div class="passage-box">
+            <p><strong>POV: You are trying to survive a Monday at UTR during the Feria de San Marcos.</strong></p>
+            <p><strong>User @AgsTeacherRizz • 2 days ago</strong></p>
+            <p><i>[Sad violin sound effect plays]</i> Guys, it’s literally over for me. My teaching Aura dropped to negative infinite today. So, it’s April 22nd, right in the middle of the Feria. I was at the <i>Foro de las Estrellas</i> last night singing my heart out until 2:30 AM. Absolutely no regrets. But this morning? Total cooked behavior.</p>
+            <p>I woke up at 6:45 AM. The UTR bus leaves the terminal at exactly 7:10 AM. I didn't even have time to buy a <i>bolillo con crema</i> from the tiendita. I ran like Naruto. I look out the window, and I see the bus pulling away. I had to pay 180 pesos for a taxi all the way out to El Retoño. RIP my wallet.</p>
+            <p>When I finally got to the classroom, the Coordinator was already standing there. I tried to use my teacher voice, but instead of saying "Good morning, open your books to page 45," my sleep-deprived brain literally said, <i>"Good morning, please activate your skibidi gyatt"</i> out loud to 30 freshmen. <i>[Screen freezes, black and white filter]</i> The cringe was physical.</p>
+            <p>One student recorded it. By recess, I was trending on the university’s private Facebook group with 1,200 views. If I want to survive my teaching practices next term, I need to learn how to lock in. If you see me on the bus crying, mind your business. <i>#UTR #FeriaDeSanMarcos #Cringe #HelpMe</i></p>
+        </div>
+
+
+        <h3>🛠️ PART 3: PUTTING THE TOOLS TO WORK</h3>
+        
+        <div class="question-block">
+            <label>⚡ Mission 1: Skimming (The Speed Tool)</label>
+            <p><em>Spend exactly 10 seconds looking at the text above. Do not read every word.</em></p>
+            <p><strong>1. Based on a quick glance at the hashtags, titles, and first lines, what is the gist of this story?</strong></p>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="q1" value="a"> a) A tutorial on how to teach English to freshmen.</label>
+                <label class="radio-option"><input type="radio" name="q1" value="b" id="q1-correct"> b) A teacher-in-training having an embarrassing, chaotic morning after the Feria.</label>
+                <label class="radio-option"><input type="radio" name="q1" value="c"> c) A review of the best food spots in Aguascalientes.</label>
+            </div>
+            <button class="btn btn-exercise-check" onclick="checkMission1()">Verify Mission 1 Answer ⚡</button>
+            <div class="inline-feedback" id="feedback-mission1"></div>
+        </div>
+
+        <div class="question-block" style="margin-top: 30px;">
+            <label>🧾 Mission 2: Scanning (The Fact Finder)</label>
+            <p><em>Scan the text rapidly to locate the exact details. Do not read the whole text again!</em></p>
+            
+            <p><strong>2. What date did this tragic event happen?</strong></p>
+            <input type="text" id="scan-q2" placeholder="e.g., April 22nd">
+            
+            <p><strong>3. Exactly how much money did the taxi cost?</strong></p>
+            <input type="text" id="scan-q3" placeholder="e.g., 180 pesos">
+            
+            <p><strong>4. How many views did the video get by recess?</strong></p>
+            <input type="text" id="scan-q4" placeholder="e.g., 1,200">
+            
+            <br>
+            <button class="btn btn-exercise-check" onclick="checkMission2()">Verify Mission 2 Receipts 🧾</button>
+            <div class="inline-feedback" id="feedback-mission2"></div>
+        </div>
+
+        <div class="question-block" style="margin-top: 30px;">
+            <label>🔒 Mission 3: Intensive Reading (The Lock-In)</label>
+            <p><em>Analyze the text deeply like the professional English teacher you are training to be.</em></p>
+            
+            <p><strong>5. The author uses the phrase "Total cooked behavior." Based on the context, what grammatical part of speech is "cooked" here, and what does the phrase mean?</strong></p>
+            <textarea id="intensive-q5" placeholder="Write your linguistic analysis here..."></textarea>
+            
+            <p><strong>6. Why is it dangerous for an English teacher to use "TikTok brainrot" slang (like skibidi) in a formal classroom setting?</strong></p>
+            <textarea id="intensive-q6" placeholder="Write your professional teaching opinion here..."></textarea>
+            
+            <button class="btn btn-exercise-check" onclick="checkMission3()">Submit for Teacher Evaluation 🔒</button>
+            <div class="inline-feedback" id="feedback-mission3"></div>
+        </div>
+
+
+        <h3>🧑‍🏫 PART 4: THE FUTURE TEACHER CHALLENGE</h3>
+        <p>As a future bilingual educator at UTR, you need to match these strategies to your future students' academic issues. Choose between <strong>Skimming, Scanning, Intensive Reading, or Extensive Reading</strong>.</p>
+
+        <div class="question-block">
+            <p><strong>Scenario A:</strong> Your students are taking a standardized English exam and need to find the answer to a multiple-choice question about a specific year or city name.</p>
+            <label>Your Teacher Strategy:</label>
+            <input type="text" id="challenge-A" placeholder="Strategy name...">
+        </div>
+
+        <div class="question-block">
+            <p><strong>Scenario B:</strong> You want your students to read Harry Potter or a comic book in English at home just to fall in love with the language, without worrying about checking every word in the dictionary.</p>
+            <label>Your Teacher Strategy:</label>
+            <input type="text" id="challenge-B" placeholder="Strategy name...">
+        </div>
+
+        <button class="btn btn-exercise-check" onclick="checkChallenge()">Verify Teacher Challenge 👑</button>
+        <div class="inline-feedback" id="feedback-challenge"></div>
+
+        <div style="text-align: center; margin-top: 40px; border-top: 2px dashed var(--border); padding-top: 20px; color: var(--text-muted); font-size: 0.9rem;">
+            🥇 <strong>Aura Status Tracking System Activated</strong> | <em>Remember: Reading is non-ephemeral!</em>
+        </div>
+    </div>
+
+    <script>
+        // Check Part 1 Matching Matrix
+        function checkPart1() {
+            const matchA = document.getElementById('match-A').value.trim();
+            const matchB = document.getElementById('match-B').value.trim();
+            const matchC = document.getElementById('match-C').value.trim();
+            const matchD = document.getElementById('match-D').value.trim();
+            const container = document.getElementById('feedback-part1');
+            container.style.display = 'block';
+
+            if (matchA === '2' && matchB === '4' && matchC === '1' && matchD === '3') {
+                container.innerHTML = `<span class="correct">👑 W Rizz! 4/4 Matrix Match!</span> You matched the Toolkit strategies perfectly with their Gen Z vibes (+100 Aura).`;
+                container.style.borderColor = 'var(--success)';
+            } else {
+                container.innerHTML = `<span class="incorrect">❌ Caught Lacking!</span> Some matches are out of alignment. <br>
+                <span class="key-reveal">The correct keys: A ➔ 2 (Vibe Check), B ➔ 4 (Receipts), C ➔ 1 (Lock In), D ➔ 3 (Main Character Energy).</span>`;
+                container.style.borderColor = 'var(--error)';
+            }
+        }
+
+        // Check Part 3 - Mission 1 Radio option
+        function checkMission1() {
+            const q1Correct = document.getElementById('q1-correct').checked;
+            const container = document.getElementById('feedback-mission1');
+            container.style.display = 'block';
+
+            if (q1Correct) {
+                container.innerHTML = `<span class="correct">⚡ Skimming Mastered!</span> Exact selection! Option (b) catches the structural overview/gist within a 10-second window.`;
+                container.style.borderColor = 'var(--success)';
+            } else {
+                container.innerHTML = `<span class="incorrect">❌ Cringe metric alert.</span> Skimming requires looking at titles/moods quickly. <br><span class="key-reveal">Correct answer is (b) because the passage outlines a tragic/unfortunate morning after the Feria.</span>`;
+                container.style.borderColor = 'var(--error)';
+            }
+        }
+
+        // Check Part 3 - Mission 2 Text fields (Scanning)
+        function checkMission2() {
+            const q2 = document.getElementById('scan-q2').value.toLowerCase();
+            const q3 = document.getElementById('scan-q3').value.toLowerCase();
+            const q4 = document.getElementById('scan-q4').value;
+            const container = document.getElementById('feedback-mission2');
+            container.style.display = 'block';
+
+            // Relaxed validation patterns for keywords
+            let q2Valid = q2.includes('22') || q2.includes('april');
+            let q3Valid = q3.includes('180');
+            let q4Valid = q4.includes('1,200') || q4.includes('1200');
+
+            if (q2Valid && q3Valid && q4Valid) {
+                container.innerHTML = `<span class="correct">🧾 Receipts Confirmed!</span> Excellent scanning skills. Your eyes moved rapidly and isolated the data values perfectly without reading the filler content.`;
+                container.style.borderColor = 'var(--success)';
+            } else {
+                container.innerHTML = `<span class="incorrect">❌ Missing Receipts!</span> Check your targets again.<br>
+                <span class="key-reveal">Targets Key: Date = <strong>April 22nd</strong> | Taxi = <strong>180 pesos</strong> | Views = <strong>1,200 views</strong>.</span>`;
+                container.style.borderColor = 'var(--error)';
+            }
+        }
+
+        // Evaluates written feedback for Intensive textboxes
+        function checkMission3() {
+            const q5 = document.getElementById('intensive-q5').value.trim();
+            const q6 = document.getElementById('intensive-q6').value.trim();
+            const container = document.getElementById('feedback-mission3');
+            container.style.display = 'block';
+
+            if(q5.length < 10 || q6.length < 10) {
+                container.innerHTML = `<span class="incorrect">⚠️ Write a bit more!</span> Intensive reading needs a detailed, thorough analysis. Don't be lazy!`;
+                container.style.borderColor = 'var(--error)';
+            } else {
+                container.innerHTML = `<span class="correct">🔒 Analysis Logged!</span> Great pedagogical reflection. <br>
+                <span class="key-reveal"><strong>Linguistic Blueprint Check:</strong> "Cooked" acts as an adjective meaning doomed/ruined. As a future UTR teacher, overusing slang can compromise target language acquisition models and drop structural discipline boundaries.</span>`;
+                container.style.borderColor = 'var(--primary)';
+            }
+        }
+
+        // Check Part 4 Strategy text entries
+        function checkChallenge() {
+            const ansA = document.getElementById('challenge-A').value.toLowerCase().trim();
+            const ansB = document.getElementById('challenge-B').value.toLowerCase().trim();
+            const container = document.getElementById('feedback-challenge');
+            container.style.display = 'block';
+
+            let aValid = ansA.includes('scan');
+            let bValid = ansB.includes('extensive');
+
+            if (aValid && bValid) {
+                container.innerHTML = `<span class="correct">👑 Future Coordinator Energy!</span> You successfully matched your classroom strategies. You are ready to train students at the top level!`;
+                container.style.borderColor = 'var(--success)';
+            } else {
+                container.innerHTML = `<span class="incorrect">❌ Instructional Error!</span> Rethink your methodological recommendations.<br>
+                <span class="key-reveal">Correct answers: Scenario A ➔ <strong>Scanning</strong> (to grab exact facts/digits fast) | Scenario B ➔ <strong>Extensive Reading</strong> (for overall enjoyment/pleasure without micro-translation).</span>`;
+                container.style.borderColor = 'var(--error)';
+            }
+        }
+    </script>
+</body>
+</html>
